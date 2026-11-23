@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Galaxy of 18 Flowers – 8/3 Lớp 11B</title>
+  <meta name="description" content="Món quà Quốc tế Phụ nữ 8/3 dành tặng cô Phùng Thị Kiều và 17 cô gái tuyệt vời của tập thể lớp 11B." />
+
+  <!-- Google Fonts với đầy đủ hỗ trợ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets theo từng màn hình -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/screen1-opening.css" />
+  <link rel="stylesheet" href="css/screen2-galaxy.css" />
+  <link rel="stylesheet" href="css/screen3-flowers.css" />
+  <link rel="stylesheet" href="css/screen4-letter.css" />
+</head>
+<body>
+  <!-- Nền WebGL 3D & Hiệu ứng 2D xuyên suốt 4 màn hình -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <div class="cosmic-vignette" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       MÀN HÌNH 1: THE BEGINNING (MÀN HÌNH MỞ ĐẦU)
+       ======================================================================= -->
+  <section id="screen-1" class="screen screen-1 is-active" aria-label="Màn hình mở đầu">
+    <!-- 4 nút tròn góc trên phải -->
+    <div class="s1-toolbar">
+      <button id="s1-btn-music" class="s1-circle-btn" type="button" title="Bật / Tạm dừng nhạc nền" aria-label="Bật hoặc tạm dừng nhạc nền">
+        ♪
+      </button>
+      <button id="s1-btn-volume" class="s1-circle-btn" type="button" title="Điều chỉnh âm lượng" aria-label="Điều chỉnh âm lượng">
+        🔊
+      </button>
+      <button id="s1-btn-fireworks" class="s1-circle-btn" type="button" title="Bắn pháo hoa ngân hà" aria-label="Bắn pháo hoa chúc mừng">
+        ✺
+      </button>
+      <button id="s1-btn-gift" class="s1-circle-btn" type="button" title="Bản đồ hành trình 8/3" aria-label="Xem thông tin hành trình">
+        🎁
+      </button>
+
+      <!-- Popover Âm lượng -->
+      <div id="s1-volume-popover" class="s1-popover s1-volume-popover" role="dialog" aria-label="Thanh chỉnh âm lượng">
+        <span>Âm lượng</span>
+        <input id="s1-volume-slider" class="galaxy-range" type="range" min="0" max="100" value="55" aria-label="Âm lượng nhạc nền" />
+      </div>
+
+      <!-- Popover Hộp quà -->
+      <div id="s1-gift-popover" class="s1-popover s1-gift-popover" role="dialog" aria-label="Hành trình 18 Bông Hoa 11B">
+        <div class="s1-gift-header">
+          <strong>✨ Hành trình 8/3 của 11B</strong>
+          <button id="s1-gift-close" class="s1-gift-close" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <ol class="s1-gift-list">
+          <li><strong>The Beginning:</strong> Cánh cửa bước vào dải ngân hà 11B.</li>
+          <li><strong>Galaxy of Memories:</strong> Hệ hành tinh 3D với 18 kỷ niệm lớp học.</li>
+          <li><strong>The Flowers of 11B:</strong> Thiệp tri ân cô Phùng Thị Kiều &amp; 17 bạn nữ.</li>
+          <li><strong>A Message for 18 Flowers:</strong> Bức thư chung gửi trọn thanh xuân.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Nội dung chính giữa -->
+    <div class="s1-hero">
+      <svg class="s1-crown" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+        <path d="M6 34L10 12L23 23L32 7L41 23L54 12L58 34H6Z" fill="url(#crownGrad1)" stroke="#fff3db" stroke-width="1.6" stroke-linejoin="round" />
+        <rect x="8" y="35" width="48" height="4" rx="2" fill="#f7c89c" />
+        <circle cx="32" cy="5" r="2.6" fill="#fff6e4" />
+        <circle cx="9.5" cy="10.5" r="2.2" fill="#ffd9e8" />
+        <circle cx="54.5" cy="10.5" r="2.2" fill="#ffd9e8" />
+        <defs>
+          <linearGradient id="crownGrad1" x1="32" y1="7" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff4db" />
+            <stop offset="55%" stop-color="#f6c49d" />
+            <stop offset="100%" stop-color="#d88fa9" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <p class="s1-script-en">Happy International<br />Women’s Day</p>
+
+      <h1 class="s1-main-title">
+        <span class="s1-title-line s1-title-line--top">THE GALAXY</span>
+        <span class="s1-title-line s1-title-line--bottom">
+          <span>OF</span>
+          <span class="s1-title-18">18</span>
+          <span>FLOWERS</span>
+        </span>
+      </h1>
+
+      <p class="s1-vi-heading">CHÚC MỪNG NGÀY QUỐC TẾ PHỤ NỮ 8/3</p>
+      <p class="s1-sub-tagline">— 18 đóa hoa – Một bầu trời yêu thương ❤️ —</p>
+      <p class="s1-sub-italic">Một hành trình nhỏ dành cho những bông hoa tuyệt vời của 11B.</p>
+
+      <div class="s1-cta-wrap">
+        <div class="s1-cta-orbit" aria-hidden="true"></div>
+        <button id="btn-start-journey" class="cta-galaxy-btn" type="button">
+          <span class="cta-star" aria-hidden="true">★</span>
+          <span>BẮT ĐẦU HÀNH TRÌNH ♡</span>
+          <span class="cta-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <p class="s1-quote">
+        “Trong vũ trụ rộng lớn này, mỗi người đều là một vì sao mang ánh sáng riêng.
+        Và hôm nay, 18 vì sao của lớp 11B cùng tỏa sáng trên một bầu trời.”
+      </p>
+      <div class="s1-sparkle-star" aria-hidden="true">✦</div>
+    </div>
+
+    <!-- Cụm hoa hồng 2 góc dưới -->
+    <img id="s1-floral-left" class="corner-floral corner-floral--left" alt="" aria-hidden="true" />
+    <img id="s1-floral-right" class="corner-floral corner-floral--right" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- =======================================================================
+       MÀN HÌNH 2: THE GALAXY OF MEMORIES (HỆ HÀNH TINH & 18 KỶ NIỆM 3D)
+       ======================================================================= -->
+  <section id="screen-2" class="screen screen-2" aria-label="Hệ hành tinh kỷ niệm 11B" aria-hidden="true">
+    <div class="s2-topbar">
+      <div class="s2-brand-badge">
+        <h2 class="s2-brand-title">THE GALAXY OF MEMORIES · 11B</h2>
+        <p class="s2-brand-hint">Kéo để xoay thiên hà · Cuộn để phóng to/thu nhỏ · Nhấn vào khung ảnh để xem kỷ niệm</p>
+      </div>
+
+      <div class="s2-controls">
+        <button id="s2-btn-back" class="glass-pill" type="button">
+          <span>←</span>
+          <span>Mở đầu</span>
+        </button>
+        <button id="s2-btn-autorotate" class="glass-pill is-active" type="button">
+          <span class="ctrl-ico">⏸</span>
+          <span>Tự xoay</span>
+        </button>
+        <button id="s2-btn-shape" class="glass-pill" type="button" title="Chuyển đổi hình dạng lõi giữa Hành tinh hạt và Trái tim Ngân Hà">
+          <span class="ctrl-ico">♡</span>
+          <span>Trái tim</span>
+        </button>
+        <button id="s2-btn-music" class="glass-pill" type="button">
+          <span>♪</span>
+          <span class="ctrl-label">Bật nhạc</span>
+        </button>
+        <div class="s2-volume-box" title="Âm lượng nhạc nền">
+          <span>🔊</span>
+          <input id="s2-volume-slider" class="galaxy-range" type="range" min="0" max="100" value="55" aria-label="Âm lượng" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Cửa sổ thông tin hiện ra bên dưới khi ảnh 3D tự bay về giữa & phóng to -->
+    <div id="memory-focus-hud" class="memory-focus-hud" role="dialog" aria-label="Chi tiết ảnh kỷ niệm">
+      <div class="memory-hud-top">
+        <span id="memory-hud-badge" class="memory-hud-badge">KÝ ỨC #01</span>
+        <button id="memory-hud-close" class="memory-hud-close" type="button" aria-label="Đóng ảnh và trả về quỹ đạo">✕</button>
+      </div>
+      <h3 id="memory-hud-title" class="memory-hud-title">Tiêu đề kỷ niệm</h3>
+      <p id="memory-hud-caption" class="memory-hud-caption">Lời ghi chú kỷ niệm.</p>
+      <div class="memory-hud-nav">
+        <button id="memory-hud-prev" class="memory-hud-nav-btn" type="button">‹ Trước</button>
+        <span id="memory-hud-count" class="memory-hud-count">01 / 18</span>
+        <button id="memory-hud-next" class="memory-hud-nav-btn" type="button">Tiếp ›</button>
+      </div>
+    </div>
+
+    <div class="s2-bottom-bar">
+      <button id="btn-to-flowers" class="cta-galaxy-btn" type="button">
+        <span class="cta-star" aria-hidden="true">☆</span>
+        <span>KHÁM PHÁ NHỮNG LỜI CHÚC ♡</span>
+        <span class="cta-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MÀN HÌNH 3: THE FLOWERS OF 11B (CÔ PHÙNG THỊ KIỀU & 17 BẠN NỮ)
+       ======================================================================= -->
+  <section id="screen-3" class="screen screen-3" aria-label="Thiệp chúc mừng cô giáo và 17 bạn nữ 11B" aria-hidden="true">
+    <div class="s3-stage-floor" aria-hidden="true">
+      <div class="s3-floor-ring"></div>
+      <div class="s3-floor-ring s3-floor-ring--2"></div>
+      <div class="s3-floor-ring s3-floor-ring--3"></div>
+    </div>
+
+    <header class="s3-header">
+      <div class="s3-brand-left">
+        <div class="s3-brand-11b">
+          <span>11B</span>
+          <span class="s3-brand-star" aria-hidden="true">✦</span>
+        </div>
+        <p class="s3-brand-together">Together forever ♡</p>
+      </div>
+
+      <div class="s3-brand-right">
+        <h2 class="s3-right-heading">Chúc mừng 8/3</h2>
+        <p class="s3-right-sub">Gửi những đóa hoa đẹp nhất đến những người con gái tuyệt vời của lớp 11B ♡</p>
+      </div>
+    </header>
+
+    <div class="s3-stage">
+      <!-- Thiệp trung tâm lớn nhất: Cô Phùng Thị Kiều -->
+      <div
+        id="teacher-centerpiece-card"
+        class="teacher-centerpiece-card"
+        role="button"
+        tabindex="0"
+        aria-label="Mở thiệp gửi cô Phùng Thị Kiều"
+      >
+        <svg class="teacher-crown" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+          <path d="M6 34L10 12L23 23L32 7L41 23L54 12L58 34H6Z" fill="url(#crownGrad3)" stroke="#fff3db" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="8" y="35" width="48" height="4" rx="2" fill="#f7c89c" />
+          <defs>
+            <linearGradient id="crownGrad3" x1="32" y1="7" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4db" />
+              <stop offset="55%" stop-color="#f6c49d" />
+              <stop offset="100%" stop-color="#d88fa9" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="teacher-portrait-card">
+          <h3 id="s3-teacher-name" class="teacher-card-heading">Cô Phùng Thị Kiều</h3>
+          <div class="teacher-card-divider" aria-hidden="true">— ♥ —</div>
+          <div class="teacher-photo-frame">
+            <img id="s3-teacher-photo" src="" alt="Cô Phùng Thị Kiều" />
+          </div>
+        </div>
+
+        <div class="teacher-envelope">
+          <img id="s3-teacher-bow" class="teacher-bow" alt="" aria-hidden="true" />
+          <p id="s3-teacher-subtitle" class="teacher-envelope-text">
+            Cảm ơn cô, người đã luôn đồng hành cùng chúng em! ♡
+          </p>
+          <span class="teacher-tap-hint">Nhấn để đọc thư gửi cô ✿</span>
+        </div>
+
+        <div class="teacher-pedestal-glow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Vòng cung 17 khung ảnh đồng đều cho 17 bạn nữ -->
+      <div id="students-arc-stage" class="students-arc-stage"></div>
+    </div>
+
+    <!-- Thanh điều khiển dưới cùng (Quay lại - CTA chính - Mini Player) -->
+    <footer class="s3-bottom-bar">
+      <div class="s3-bottom-left">
+        <button id="s3-btn-back" class="s3-back-btn" type="button">
+          <span class="s3-back-circle" aria-hidden="true">←</span>
+          <span>Quay lại</span>
+        </button>
+      </div>
+
+      <div class="s3-bottom-center">
+        <button id="btn-to-letter" class="cta-galaxy-btn" type="button">
+          <span class="cta-star" aria-hidden="true">☆</span>
+          <span>GỬI LỜI CHÚC ĐẾN 18 BÔNG HOA ♡</span>
+          <span class="cta-arrow" aria-hidden="true">›</span>
+        </button>
+        <button id="s3-btn-read-all" class="glass-pill s3-read-all-btn" type="button">
+          <span>💌</span>
+          <span>Đọc lần lượt từng tấm thiệp</span>
+        </button>
+      </div>
+
+      <div class="s3-bottom-right">
+        <div id="s3-volume-popover" class="s3-volume-popover" role="dialog" aria-label="Âm lượng nhạc">
+          <input id="s3-volume-slider" class="galaxy-range" type="range" min="0" max="100" value="55" aria-label="Âm lượng nhạc nền" />
+        </div>
+        <div class="s3-mini-player">
+          <button id="s3-volume-btn" class="s3-vol-btn" type="button" title="Chỉnh âm lượng" aria-label="Chỉnh âm lượng">🔊</button>
+          <span aria-hidden="true">🎵</span>
+          <span id="s3-audio-label" class="s3-audio-label">Nhạc đang phát</span>
+          <button id="s3-audio-toggle" class="s3-play-btn" type="button" title="Phát / Tạm dừng nhạc" aria-label="Phát hoặc tạm dừng nhạc">
+            <span id="s3-audio-state-icon">⏸</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <img id="s3-floral-left" class="corner-floral corner-floral--left" alt="" aria-hidden="true" />
+    <img id="s3-floral-right" class="corner-floral corner-floral--right" alt="" aria-hidden="true" />
+
+    <!-- Modal Thiệp Chi Tiết Cho Từng Người -->
+    <div id="card-modal" class="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" aria-hidden="true">
+      <div id="card-modal-backdrop" class="card-modal-backdrop"></div>
+      <div class="card-modal-dialog">
+        <img id="card-modal-bow" class="card-modal-bow" alt="" aria-hidden="true" />
+        <button id="card-modal-close" class="card-modal-close" type="button" aria-label="Đóng thiệp">✕</button>
+
+        <div class="card-modal-body">
+          <div class="card-modal-photo-col">
+            <div class="card-modal-photo-frame">
+              <img id="card-modal-photo" src="" alt="" />
+            </div>
+            <div id="card-modal-name" class="card-modal-name-tag">Tên thành viên</div>
+          </div>
+
+          <div class="card-modal-text-col">
+            <span id="card-modal-badge" class="card-modal-badge">Bông hoa 11B</span>
+            <h3 id="card-modal-title" class="card-modal-title">GỬI ...</h3>
+            <div id="card-modal-message" class="card-modal-message"></div>
+          </div>
+        </div>
+
+        <div class="card-modal-footer">
+          <button id="card-modal-prev" class="card-modal-nav-btn" type="button">‹ Người trước</button>
+          <span id="card-modal-counter" class="card-modal-counter">01 / 18</span>
+          <button id="card-modal-next" class="card-modal-nav-btn" type="button">Người tiếp theo ›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MÀN HÌNH 4: A MESSAGE FOR 18 FLOWERS (LỜI CHÚC CHUNG 11B)
+       ======================================================================= -->
+  <section id="screen-4" class="screen screen-4" aria-label="Lời chúc chung gửi 18 bông hoa 11B" aria-hidden="true">
+    <div class="s4-lake-reflection" aria-hidden="true"></div>
+
+    <div class="s4-audio-float">
+      <button id="s4-btn-music" class="glass-pill" type="button">
+        <span>♪</span>
+        <span>Đang phát</span>
+      </button>
+    </div>
+
+    <div class="s4-stage">
+      <!-- Chòm sao hình trái tim 18 điểm sáng cho cô & 17 bạn nữ -->
+      <canvas id="heart-constellation-canvas" aria-label="Chòm sao trái tim gồm 18 điểm sáng tượng trưng cho cô giáo và 17 bạn nữ lớp 11B"></canvas>
+      <div id="constellation-tooltip" class="constellation-tooltip" role="status"></div>
+
+      <header class="s4-header">
+        <h2 id="s4-title" class="s4-title">GỬI 18 BÔNG HOA CỦA 11B ♡</h2>
+        <p id="s4-subtitle" class="s4-subtitle">Cảm ơn vì đã cùng nhau tạo nên những kỷ niệm tuyệt đẹp!</p>
+      </header>
+
+      <div class="s4-letter-row">
+        <!-- Cột trái: 2 bong bóng trái tim -->
+        <div class="s4-bubbles-col s4-bubbles-col--left">
+          <button class="heart-bubble" type="button" aria-label="11B Forever">
+            <svg class="heart-bubble-svg" viewBox="0 0 140 126" aria-hidden="true">
+              <defs>
+                <radialGradient id="hbGradL1" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="rgba(255,214,242,0.55)" />
+                  <stop offset="65%" stop-color="rgba(218,96,188,0.45)" />
+                  <stop offset="100%" stop-color="rgba(146,56,195,0.68)" />
+                </radialGradient>
+              </defs>
+              <path d="M70 116 C22 86 6 58 6 36 C6 17 21 6 38 6 C51 6 63 14 70 25 C77 14 89 6 102 6 C119 6 134 17 134 36 C134 58 118 86 70 116 Z" fill="url(#hbGradL1)" stroke="rgba(255,225,246,0.9)" stroke-width="2.2" />
+            </svg>
+            <div class="heart-bubble-content">
+              <span class="heart-bubble-ico" aria-hidden="true">♛</span>
+              <span class="heart-bubble-text">11B<br />Forever ♡</span>
+            </div>
+          </button>
+
+          <button class="heart-bubble" type="button" aria-label="Cùng nhau vươn xa">
+            <svg class="heart-bubble-svg" viewBox="0 0 140 126" aria-hidden="true">
+              <path d="M70 116 C22 86 6 58 6 36 C6 17 21 6 38 6 C51 6 63 14 70 25 C77 14 89 6 102 6 C119 6 134 17 134 36 C134 58 118 86 70 116 Z" fill="url(#hbGradL1)" stroke="rgba(255,225,246,0.9)" stroke-width="2.2" />
+            </svg>
+            <div class="heart-bubble-content">
+              <span class="heart-bubble-ico" aria-hidden="true">✈</span>
+              <span class="heart-bubble-text">Cùng nhau<br />vươn xa ♡</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Tấm thư lớn chính giữa -->
+        <article class="general-letter-card">
+          <img id="s4-letter-bow" class="s4-letter-bow" alt="" aria-hidden="true" />
+          <span class="letter-corner-rose tl" aria-hidden="true">❀</span>
+          <span class="letter-corner-rose tr" aria-hidden="true">✿</span>
+          <span class="letter-corner-rose bl" aria-hidden="true">✿</span>
+          <span class="letter-corner-rose br" aria-hidden="true">❀</span>
+
+          <div id="general-letter-body" class="general-letter-body"></div>
+        </article>
+
+        <!-- Cột phải: 2 bong bóng trái tim -->
+        <div class="s4-bubbles-col s4-bubbles-col--right">
+          <button class="heart-bubble" type="button" aria-label="Thanh xuân có 11B">
+            <svg class="heart-bubble-svg" viewBox="0 0 140 126" aria-hidden="true">
+              <path d="M70 116 C22 86 6 58 6 36 C6 17 21 6 38 6 C51 6 63 14 70 25 C77 14 89 6 102 6 C119 6 134 17 134 36 C134 58 118 86 70 116 Z" fill="url(#hbGradL1)" stroke="rgba(255,225,246,0.9)" stroke-width="2.2" />
+            </svg>
+            <div class="heart-bubble-content">
+              <span class="heart-bubble-ico" aria-hidden="true">♛</span>
+              <span class="heart-bubble-text">Thanh xuân<br />có 11B ♡</span>
+            </div>
+          </button>
+
+          <button class="heart-bubble" type="button" aria-label="Always by your side">
+            <svg class="heart-bubble-svg" viewBox="0 0 140 126" aria-hidden="true">
+              <path d="M70 116 C22 86 6 58 6 36 C6 17 21 6 38 6 C51 6 63 14 70 25 C77 14 89 6 102 6 C119 6 134 17 134 36 C134 58 118 86 70 116 Z" fill="url(#hbGradL1)" stroke="rgba(255,225,246,0.9)" stroke-width="2.2" />
+            </svg>
+            <div class="heart-bubble-content">
+              <span class="heart-bubble-ico" aria-hidden="true">✦</span>
+              <span class="heart-bubble-text">Always<br />by your side ♡</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Nút duy nhất phía dưới bức thư: Quay về đúng Màn hình 3 -->
+      <footer class="s4-footer">
+        <button id="btn-back-to-flowers" class="cta-galaxy-btn" type="button">
+          <span class="cta-arrow" aria-hidden="true">←</span>
+          <span>QUAY LẠI TRANG THIỆP</span>
+          <span class="cta-star" aria-hidden="true">❀</span>
+        </button>
+      </footer>
+    </div>
+
+    <img id="s4-floral-left" class="corner-floral corner-floral--left" alt="" aria-hidden="true" />
+    <img id="s4-floral-right" class="corner-floral corner-floral--right" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- Scripts (Three.js UMD + Modular App) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="js/config/assets-config.js"></script>
+  <script src="js/data/members.js"></script>
+  <script src="js/data/memories.js"></script>
+  <script src="js/core/audio-manager.js"></script>
+  <script src="js/core/effects-2d.js"></script>
+  <script src="js/core/navigation.js"></script>
+  <script src="js/scenes/galaxy-engine.js"></script>
+  <script src="js/scenes/screen1-opening.js"></script>
+  <script src="js/scenes/screen2-memories.js"></script>
+  <script src="js/scenes/screen3-flowers.js"></script>
+  <script src="js/scenes/screen4-letter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

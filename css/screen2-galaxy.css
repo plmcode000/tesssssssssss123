@@ -1,0 +1,218 @@
+/* ============================================================================
+   MÀN HÌNH 2 - THE GALAXY OF MEMORIES (HỆ HÀNH TINH & 18 KỶ NIỆM)
+   ============================================================================ */
+.screen.screen-2,
+.screen.screen-2.is-active {
+  pointer-events: none; /* Để chuột & touch tương tác trực tiếp với WebGL canvas phía dưới */
+}
+
+.screen.screen-2.is-active .s2-topbar,
+.screen.screen-2.is-active .s2-bottom-bar,
+.screen.screen-2.is-active .memory-focus-hud.is-visible {
+  pointer-events: auto;
+}
+
+.s2-topbar {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.s2-brand-badge {
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: rgba(24, 9, 50, 0.58);
+  border: 1px solid rgba(255, 198, 236, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(8, 2, 22, 0.45);
+}
+
+.s2-brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff2fa;
+  text-shadow: 0 0 12px rgba(255, 142, 215, 0.65);
+}
+
+.s2-brand-hint {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: rgba(255, 220, 242, 0.85);
+}
+
+.s2-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.s2-volume-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(28, 10, 56, 0.62);
+  border: 1px solid rgba(255, 198, 236, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.s2-volume-box .galaxy-range {
+  width: 68px;
+}
+
+/* --- Centered Photo Caption HUD (hiện khi ảnh đã bay vào giữa & phóng to) --- */
+.memory-focus-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translate(-50%, 16px);
+  z-index: 30;
+  width: min(500px, 90vw);
+  padding: 15px 20px;
+  border-radius: 22px;
+  background: rgba(20, 8, 46, 0.78);
+  border: 1px solid rgba(255, 206, 238, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 46px rgba(6, 1, 18, 0.72), 0 0 28px rgba(255, 128, 210, 0.35);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none !important;
+  transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen-2.is-active .memory-focus-hud.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto !important;
+}
+
+.memory-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.memory-hud-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd3ee;
+}
+
+.memory-hud-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 210, 238, 0.4);
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.memory-hud-close:hover {
+  background: rgba(255, 118, 200, 0.45);
+  transform: scale(1.08);
+}
+
+.memory-hud-title {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+
+.memory-hud-caption {
+  margin: 0 0 11px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 234, 247, 0.92);
+}
+
+.memory-hud-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.memory-hud-nav-btn {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 200, 235, 0.4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.memory-hud-nav-btn:hover {
+  background: rgba(255, 130, 208, 0.35);
+}
+
+.memory-hud-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffe2f3;
+}
+
+/* --- Bottom CTA --- */
+.s2-bottom-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 22;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .s2-topbar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+  .s2-brand-badge {
+    width: 100%;
+    padding: 8px 14px;
+  }
+  .s2-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .s2-volume-box {
+    display: none;
+  }
+  .glass-pill {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+  .memory-focus-hud {
+    bottom: 82px;
+    padding: 12px 15px;
+  }
+  .s2-bottom-bar {
+    bottom: 14px;
+    width: max-content;
+    max-width: 92vw;
+  }
+}

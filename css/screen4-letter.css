@@ -1,0 +1,345 @@
+/* ============================================================================
+   MÀN HÌNH 4 - A MESSAGE FOR 18 FLOWERS (THAM CHIẾU ẢNH 4)
+   ============================================================================ */
+.screen-4 {
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 18px 34px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 134, 215, 0.25) 0%, rgba(92, 34, 152, 0.16) 40%, transparent 72%);
+}
+
+/* Mặt hồ phản chiếu nhẹ ở phần đáy (Ảnh 4) */
+.s4-lake-reflection {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(130, 56, 185, 0) 0%,
+    rgba(196, 102, 224, 0.18) 45%,
+    rgba(255, 166, 224, 0.28) 100%
+  );
+}
+
+.s4-audio-float {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 30;
+}
+
+/* --- Wrapper bao gồm Chòm sao Trái Tim 18 điểm sáng & Thư chung --- */
+.s4-stage {
+  position: relative;
+  z-index: 12;
+  width: min(1180px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+
+#heart-constellation-canvas {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 100%;
+  height: 540px;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.constellation-tooltip {
+  position: absolute;
+  z-index: 25;
+  transform: translate(-50%, -100%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(28, 10, 58, 0.88);
+  border: 1px solid rgba(255, 212, 240, 0.72);
+  color: #fff6fc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 0 18px rgba(255, 130, 210, 0.65);
+}
+
+.constellation-tooltip.is-visible {
+  opacity: 1;
+}
+
+/* --- Header bên trong vòm trái tim --- */
+.s4-header {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 44px;
+  pointer-events: none;
+}
+
+.s4-title {
+  margin: 0;
+  font-family: var(--font-script-vi);
+  font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+  font-weight: 700;
+  color: #fff8fc;
+  text-shadow: 0 0 22px rgba(255, 155, 224, 0.9), 0 3px 12px rgba(18, 4, 42, 0.7);
+}
+
+.s4-subtitle {
+  margin: 4px 0 0;
+  font-family: var(--font-body-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.45vw, 1.24rem);
+  color: #ffe3f4;
+  text-shadow: 0 2px 10px rgba(14, 4, 34, 0.8);
+}
+
+/* --- Vùng Thư Lớn & 4 Bong Bóng Trái Tim hai bên --- */
+.s4-letter-row {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 700px) 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.s4-bubbles-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+/* Bong bóng trái tim phát sáng */
+.heart-bubble {
+  position: relative;
+  width: 146px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff8fc;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  animation: floatBubble 5.2s ease-in-out infinite;
+}
+
+.heart-bubble:nth-child(2) {
+  animation-delay: -2.4s;
+}
+
+.heart-bubble:hover {
+  transform: scale(1.09) translateY(-4px);
+  filter: drop-shadow(0 0 24px rgba(255, 155, 224, 0.9));
+}
+
+.heart-bubble.is-popped {
+  transform: scale(1.16);
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.heart-bubble-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(255, 130, 214, 0.72));
+}
+
+.heart-bubble-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+  margin-top: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.heart-bubble-ico {
+  font-size: 0.92rem;
+  color: #ffe3c2;
+  text-shadow: 0 0 8px rgba(255, 215, 170, 0.9);
+}
+
+.heart-bubble-text {
+  font-family: var(--font-script-vi);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.16;
+  text-shadow: 0 2px 8px rgba(42, 10, 62, 0.75);
+}
+
+/* --- Tấm Thư Lớn Chính Giữa (Ảnh 4) --- */
+.general-letter-card {
+  position: relative;
+  width: 100%;
+  padding: 68px 38px 32px;
+  border-radius: 22px;
+  background: linear-gradient(175deg, #fff9fc 0%, #ffeef6 45%, #ffe3f0 100%);
+  border: 2.5px solid #f4c8b8;
+  box-shadow:
+    0 24px 64px rgba(10, 2, 26, 0.72),
+    0 0 42px rgba(255, 138, 216, 0.45),
+    inset 0 0 28px rgba(255, 255, 255, 0.8);
+  color: #4b183c;
+}
+
+.s4-letter-bow {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 106px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(55, 10, 48, 0.35));
+}
+
+.letter-corner-rose {
+  position: absolute;
+  font-size: 1.45rem;
+  color: #ea7ab5;
+  text-shadow: 0 0 12px rgba(255, 165, 218, 0.7);
+  pointer-events: none;
+}
+
+.letter-corner-rose.tl { top: 14px; left: 16px; }
+.letter-corner-rose.tr { top: 14px; right: 16px; }
+.letter-corner-rose.bl { bottom: 14px; left: 16px; }
+.letter-corner-rose.br { bottom: 14px; right: 16px; }
+
+.general-letter-body {
+  font-family: var(--font-body-serif);
+  font-size: clamp(1rem, 1.18vw, 1.12rem);
+  line-height: 1.72;
+  color: #461638;
+  text-align: center;
+}
+
+.general-letter-body p {
+  margin: 0 0 14px;
+}
+
+.letter-highlight-band {
+  margin: 16px auto 14px !important;
+  padding: 13px 20px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 178, 218, 0.14) 0%, rgba(255, 152, 206, 0.46) 50%, rgba(255, 178, 218, 0.14) 100%);
+  font-style: italic;
+  font-weight: 600;
+  color: #6b1a50;
+}
+
+.letter-closing-sign {
+  margin-top: 12px;
+}
+
+.closing-main {
+  margin: 0 0 3px !important;
+  font-family: var(--font-script-vi);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  color: #8f2262;
+}
+
+.closing-sub {
+  margin: 0 !important;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #a93274;
+}
+
+/* --- Nút Duy Nhất Phía Dưới Bức Thư --- */
+.s4-footer {
+  position: relative;
+  z-index: 15;
+  margin-top: 26px;
+  text-align: center;
+}
+
+/* --- Responsive Tablet & Mobile --- */
+@media (max-width: 1040px) {
+  .s4-letter-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .s4-bubbles-col {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .s4-bubbles-col--left {
+    order: 2;
+  }
+  .general-letter-card {
+    order: 1;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .s4-bubbles-col--right {
+    order: 3;
+  }
+  .heart-bubble {
+    width: 122px;
+    height: 112px;
+  }
+  .heart-bubble-text {
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .screen-4 {
+    padding: 12px 12px 32px;
+  }
+  #heart-constellation-canvas {
+    height: 360px;
+  }
+  .s4-audio-float {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: flex-end;
+    margin-bottom: 6px;
+  }
+  .s4-header {
+    margin-top: 2px;
+    margin-bottom: 32px;
+  }
+  .general-letter-card {
+    padding: 58px 20px 24px;
+  }
+  .s4-letter-bow {
+    width: 86px;
+    top: -38px;
+  }
+  .general-letter-body {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+}

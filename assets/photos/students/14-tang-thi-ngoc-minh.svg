@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360">
+  <defs>
+    <linearGradient id="sky13" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#471863"/>
+      <stop offset="52%" stop-color="#f79ec8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fff0f8"/>
+    </linearGradient>
+    <radialGradient id="halo13" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fff8fc" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#f79ec8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#471863" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e2e4f"/>
+      <stop offset="55%" stop-color="#361c3d"/>
+      <stop offset="100%" stop-color="#281232"/>
+    </linearGradient>
+    <linearGradient id="dress13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8dff0"/>
+      <stop offset="100%" stop-color="#d7a7e0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="300" height="360" fill="url(#sky13)"/>
+  <circle cx="150" cy="162" r="138" fill="url(#halo13)"/>
+
+  <circle cx="155" cy="25" r="1.1" fill="#ffffff" opacity="0.50"/><circle cx="214" cy="68" r="1.8" fill="#ffffff" opacity="0.62"/><circle cx="273" cy="111" r="2.5" fill="#ffffff" opacity="0.74"/><circle cx="84" cy="154" r="1.1" fill="#ffffff" opacity="0.86"/><circle cx="143" cy="197" r="1.8" fill="#ffffff" opacity="0.50"/><circle cx="202" cy="240" r="2.5" fill="#ffffff" opacity="0.62"/><circle cx="261" cy="63" r="1.1" fill="#ffffff" opacity="0.74"/><circle cx="72" cy="106" r="1.8" fill="#ffffff" opacity="0.86"/><circle cx="131" cy="149" r="2.5" fill="#ffffff" opacity="0.50"/><circle cx="190" cy="192" r="1.1" fill="#ffffff" opacity="0.62"/><circle cx="249" cy="235" r="1.8" fill="#ffffff" opacity="0.74"/><circle cx="60" cy="58" r="2.5" fill="#ffffff" opacity="0.86"/><circle cx="119" cy="101" r="1.1" fill="#ffffff" opacity="0.50"/><circle cx="178" cy="144" r="1.8" fill="#ffffff" opacity="0.62"/>
+
+  <!-- Cherry blossom branches top -->
+  <path d="M-8,48 Q64,34 114,72" fill="none" stroke="#6f435d" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+  <path d="M308,38 Q232,30 184,74" fill="none" stroke="#6f435d" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="43" cy="67" r="3.2" fill="#fff0f8" opacity="0.72"/><circle cx="90" cy="98" r="4.800000000000001" fill="#fff0f8" opacity="0.72"/><circle cx="137" cy="129" r="6.4" fill="#fff0f8" opacity="0.72"/><circle cx="184" cy="30" r="3.2" fill="#fff0f8" opacity="0.72"/><circle cx="231" cy="61" r="4.800000000000001" fill="#fff0f8" opacity="0.72"/><circle cx="42" cy="92" r="6.4" fill="#fff0f8" opacity="0.72"/><circle cx="89" cy="123" r="3.2" fill="#fff0f8" opacity="0.72"/><circle cx="136" cy="154" r="4.800000000000001" fill="#fff0f8" opacity="0.72"/><circle cx="183" cy="55" r="6.4" fill="#fff0f8" opacity="0.72"/><circle cx="230" cy="86" r="3.2" fill="#fff0f8" opacity="0.72"/>
+
+  <!-- Soft dreamy floral ring behind silhouette -->
+  <ellipse cx="150" cy="176" rx="92" ry="102" fill="none" stroke="#fff4fa" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.55"/>
+
+  <!-- Poetic back-view silhouette (graceful, no face) -->
+  <g transform="translate(0.8, 8)">
+    <!-- Soft shoulders / blouse -->
+    <path d="M94,358 C96,272 114,244 150,244 C186,244 204,272 206,358 Z" fill="url(#dress13)" opacity="0.96"/>
+    <!-- Long flowing hair from behind -->
+    <path d="M150,112 C116,112 96,142 98,184 C100,224 90,262 104,284 C122,272 132,268 150,270 C168,268 178,272 196,284 C210,262 200,224 202,184 C204,142 184,112 150,112 Z" fill="url(#hair13)"/>
+    <!-- Subtle hair sheen -->
+    <path d="M126,136 Q150,126 174,138" fill="none" stroke="#ffd8f0" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+    <!-- Delicate pastel bow on back of hair -->
+    <g transform="translate(152, 174) rotate(0)">
+      <path d="M0,0 C-18,-13 -28,-3 -22,8 C-16,15 -4,6 0,0 Z" fill="#ffb8dc" stroke="#fff2f9" stroke-width="1"/>
+      <path d="M0,0 C18,-13 28,-3 22,8 C16,15 4,6 0,0 Z" fill="#ffb8dc" stroke="#fff2f9" stroke-width="1"/>
+      <path d="M-2,2 L-14,32 M2,2 L13,34" stroke="#ff9ecf" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="4.5" fill="#ffe6f3"/>
+    </g>
+  </g>
+
+  <!-- Bouquet of glowing pink roses held softly -->
+  <g transform="translate(150, 292)">
+    <ellipse cx="0" cy="24" rx="64" ry="30" fill="#ff94c8" opacity="0.28"/>
+    <circle cx="-26" cy="8" r="18" fill="#ff9ac8"/>
+    <circle cx="-26" cy="8" r="10" fill="#ffd2e8"/>
+    <circle cx="24" cy="10" r="17" fill="#ff8ec1"/>
+    <circle cx="24" cy="10" r="9.5" fill="#ffd9ec"/>
+    <circle cx="0" cy="-2" r="21" fill="#ff7db8"/>
+    <circle cx="0" cy="-2" r="12" fill="#ffc4e1"/>
+    <circle cx="0" cy="-2" r="5" fill="#fff2f8"/>
+    <path d="M-46,24 Q0,46 46,24" fill="none" stroke="#ffeef8" stroke-width="2" opacity="0.65"/>
+  </g>
+
+  <!-- Floating 4-point sparkles -->
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M73,96 L75,103 L82,105 L75,107 L73,114 L71,107 L64,105 L71,103 Z"/>
+    <path d="M231,142 L232.6,147 L238,149 L232.6,151 L231,156 L229.4,151 L224,149 L229.4,147 Z"/>
+  </g>
+  <ellipse cx="78" cy="210" rx="5" ry="3" transform="rotate(121 78 210)" fill="#fff0f8" opacity="0.78"/>
+  <ellipse cx="226" cy="224" rx="4.5" ry="2.6" transform="rotate(176 226 224)" fill="#fff0f8" opacity="0.72"/>
+</svg>
